@@ -1,0 +1,165 @@
+{
+  "app_name": "Pet-Life Check",
+  "personality": "3 Editorial Mobile LIGHT with 6 Glass / Luxe finishes",
+  "personality_one_liner": "An elegant, cinematic health journal for pets that feels like a premium medical concierge rather than a playful toy.",
+  "color": {
+    "surface": "#FAFAF7",
+    "onSurface": "#0B2B1F",
+    "surfaceSecondary": "#F2F2ED",
+    "onSurfaceSecondary": "#153F2E",
+    "surfaceTertiary": "#E8E8E3",
+    "onSurfaceTertiary": "#23503A",
+    "surfaceInverse": "#0A4030",
+    "onSurfaceInverse": "#F6EED8",
+    "brand": "#0A4030",
+    "brandPrimary": "#0A4030",
+    "onBrandPrimary": "#F6EED8",
+    "brandSecondary": "#D4AF37",
+    "onBrandSecondary": "#0A4030",
+    "brandTertiary": "#EEDDB3",
+    "onBrandTertiary": "#0A4030",
+    "success": "#285A42",
+    "onSuccess": "#FFFFFF",
+    "warning": "#B58E2A",
+    "onWarning": "#0B2B1F",
+    "error": "#8B2E2E",
+    "onError": "#FFFFFF",
+    "info": "#244747",
+    "onInfo": "#FFFFFF",
+    "border": "#E1E1DA",
+    "borderStrong": "#C8C8C0",
+    "divider": "#E8E8E3"
+  },
+  "typography": {
+    "displayFontFamily": "Cormorant Garamond",
+    "textFontFamily": "Satoshi",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous magazine-like vertical rhythms. Elements should breathe heavily. Intentional padding creates the luxury feel.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": 0,
+  "navigation": "bottom_tabs",
+  "icon_set": "Feather",
+  "glassmorphism": {
+    "enabled": true,
+    "do's": [
+      "Use on the bottom tab bar and sticky headers to create cinematic depth over scrolling imagery.",
+      "Use as an overlay for floating action buttons (FAB) over a brandTertiary base.",
+      "Use for premium feature cards combining photography and overlaid statistics."
+    ],
+    "dont's": [
+      "Do not apply to text-heavy diary entries or form inputs.",
+      "Avoid stacking multiple blurred surfaces on top of each other."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "haptics": {
+    "events": {
+      "tab_press": "light",
+      "primary_button_press": "medium",
+      "add_diary_entry": "success",
+      "send_chat_message": "light"
+    }
+  },
+  "screens": [
+    {
+      "name": "Home Dashboard",
+      "purpose": "A curated overview showing the selected pet's primary wellness metrics, upcoming vet visits, and quick actions.",
+      "states": {
+        "loading": "Centered minimalist spinner in bottle green.",
+        "empty": "Elegant sunlit room photo. 'Aggiungi il tuo primo animale' in Cormorant Garamond, with a bottle green primary button.",
+        "error": "Soft text 'Impossibile caricare i dati' with a 'Riprova' button."
+      },
+      "layout": "Editorial layout: Top hero area with a high-quality pet photo masked in a refined card with glassmorphism overlay showing their name and wellness score. Below, a clean horizontal list of 'Curated action cards' (Diary, Reminders, Vet History). Followed by a 'Today overview' with a timeline of feeding/medication."
+    },
+    {
+      "name": "Pet Profile",
+      "purpose": "Detailed health profile with photos, breed, age, weight, and vaccination history.",
+      "states": {
+        "loading": "Skeleton loaders matching the text blocks.",
+        "empty": "N/A - Accessible only when a pet exists.",
+        "error": "Error message with retry."
+      },
+      "layout": "Cinematic header: Full-bleed photo of the pet with a top-to-bottom gradient scrim (transparent to surfaceInverse) so the name and breed (in white/gold) are highly legible. Scrollable content below sits on surface, with delicate 1px dividers separating 'Peso', 'Età', 'Sintomi', and 'Vaccinazioni'."
+    },
+    {
+      "name": "Health Diary (Diario Salute)",
+      "purpose": "A clean, chronological log of weight, symptoms, and behavior entries.",
+      "states": {
+        "loading": "Spinner.",
+        "empty": "Minimalist icon with 'Nessuna nota nel diario. Registra il primo sintomo o peso.'",
+        "error": "Error message with retry."
+      },
+      "layout": "Journal-style list. Date headers are bolded Satoshi. Each entry card uses surfaceSecondary with generous internal padding, omitting heavy shadows. A sticky primary FAB at the bottom right with glass effect allows adding a new entry."
+    },
+    {
+      "name": "AI Health Assistant Chat",
+      "purpose": "A premium chat interface powered by Claude Sonnet 4.5 for symptom analysis and vet advice in Italian.",
+      "states": {
+        "loading": "Subtle pulsing brand color indicator for AI typing.",
+        "empty": "Introductory premium card stating 'Il tuo assistente virtuale Claude. Come posso aiutarti oggi?'",
+        "error": "Standard error toast."
+      },
+      "layout": "Luxe chat experience. User messages are surfaceTertiary. AI messages are surface with subtle brand-tinted borders. The header is glass over a scrolling history. The input bar is pinned above the keyboard using KeyboardAvoidingView, minimal and refined without overly rounded bubbles."
+    }
+  ],
+  "images": {
+    "onboarding_hero": {
+      "url": "https://images.pexels.com/photos/18124745/pexels-photo-18124745.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "A poised Doberman and a stylish Sphynx cat with a gold necklace"
+    },
+    "empty_state_sunlight": {
+      "url": "https://images.unsplash.com/photo-1625585598750-3535fe40efb3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHwxfHxlbGVnYW50JTIwZW1wdHklMjByb29tJTIwc3VubGlnaHR8ZW58MHx8fHwxNzgxOTY1Njc5fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Elegant empty sunlit room"
+    },
+    "ai_assistant_header_bg": {
+      "url": "https://images.pexels.com/photos/4046683/pexels-photo-4046683.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Abstract gold and green elegant texture"
+    },
+    "vet_history_empty": {
+      "url": "https://images.pexels.com/photos/6235236/pexels-photo-6235236.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Veterinarian examining a dog with stethoscope"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the color palette. UI should be predominantly Ivory/Warm off-white with Deep Bottle Green (#0A4030) for accents/primary actions, and Gold (#D4AF37) for subtle premium highlights.",
+    "Do NOT use any blue, indigo, or purple. Zero tolerance.",
+    "Use Cormorant Garamond for main headers/display typography to inject the 'luxury/elegant' feel. Use Satoshi for all body text, labels, and form inputs to maintain high readability.",
+    "Implement a premium gradient scrim pattern (transparent to dark bottle green) behind the text whenever text overlays a pet's profile image or hero section.",
+    "The AI Assistant Chat should look like a high-end concierge service, not a standard SMS app. Use subtle borders, generous padding, and muted colors.",
+    "Ensure all text labels and placeholder texts are strictly in Italian as per the user's brief.",
+    "For the Health Diary, embrace the 'Editorial Mobile' layout style: generous whitespace, clean typographic hierarchy, and subtle 1px dividers rather than clunky floating cards.",
+    "Setup Google OAuth Login on a clean, minimal intro screen featuring the onboarding_hero image, a full-bleed top-down gradient scrim, and a stark white/gold button for login."
+  ]
+}
